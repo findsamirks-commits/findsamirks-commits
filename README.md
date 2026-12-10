@@ -6,7 +6,7 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-samirsandhwar-0077B5?style=flat&logo=linkedin)](https://www.linkedin.com/in/samirsandhwar)
 [![Email](https://img.shields.io/badge/Email-findsamirks%40gmail.com-D14836?style=flat&logo=gmail&logoColor=white)](mailto:findsamirks@gmail.com)
 [![Scale](https://img.shields.io/badge/P%26L_Scale-₹3,000_Cr_%7C_4X_Turnarounds-10B981?style=flat)](#-executive-track-record--turnaround-impact)
-[![Paradigms](https://img.shields.io/badge/Production_AI-11_Paradigms_Shipped-00C853?style=flat&logo=pytorch&logoColor=white)](#-deep-learning-paradigms-mastered)
+[![Paradigms](https://img.shields.io/badge/Production_AI-12_Paradigms_Shipped-00C853?style=flat&logo=pytorch&logoColor=white)](#-deep-learning-paradigms-mastered)
 [![GitHub List](https://img.shields.io/badge/Curated_List-Retail_AI_Architectures-blue?style=flat&logo=github)](https://github.com/stars/findsamirks-commits/lists/retail-ai-architectures)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-findsamirks-FFD21E?style=flat&logo=huggingface&logoColor=black)](https://huggingface.co/findsamirks)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Live%20Demos-FF4B4B?style=flat&logo=streamlit&logoColor=white)](#-live-autonomous-retail-ai-systems-click-to-test)
@@ -40,6 +40,7 @@ Modern Indian retail boards increasingly recognize that the next-generation **CE
 
 | System | Paradigm | Business P&L Lever | Live Interactive App |
 | :--- | :--- | :--- | :--- |
+| **[Assortment-OT](https://github.com/findsamirks-commits/Assortment-OT)** | Optimal Transport (Unbalanced Sinkhorn) | Cold-start dark-store launch (produce shift, not a dairy clone) | [asortment-ot.streamlit.app](https://asortment-ot-6eaoapyc3aiucyvjrzadrj.streamlit.app/) |
 | **[Deep-RL-Replenish](https://github.com/findsamirks-commits/Deep-RL-Replenish)** | Deep RL (PPO / DQN) | Working capital & holding vs. stockout Pareto | [deep-rl-replenish.streamlit.app](https://deep-rl-replenish.streamlit.app) |
 | **[CLIP-Catalog](https://github.com/findsamirks-commits/CLIP-Catalog)** | Vision-Language (OpenCLIP + FAISS) | New-SKU onboarding speed (days → seconds) | [clip-catalog.streamlit.app](https://clip-catalog.streamlit.app) |
 | **[Uplift-DRL](https://github.com/findsamirks-commits/Uplift-DRL)** | Deep Causal CATE (DragonNet + TMLE) | Promo ROI & zero discount burn on Sure Things | [uplift-drl.streamlit.app](https://uplift-drl.streamlit.app) |
@@ -61,11 +62,13 @@ flowchart TD
     classDef pricing fill:#ECFDF5,stroke:#10B981,stroke-width:2px;
     classDef causal fill:#FDF4FF,stroke:#C026D3,stroke-width:2px;
     classDef policy fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px;
+    classDef transport fill:#F0FDFA,stroke:#0F766E,stroke-width:2px;
     classDef ops fill:#FFFBEB,stroke:#F59E0B,stroke-width:2px;
 
     CLIP["CLIP-Catalog<br/><b>(Vision-Language Zero-Shot)</b>"]:::vision
     SV["Shelf-Vision<br/><b>(CV Shelf & OOS Audit)</b>"]:::vision
     FG["Fresh-Grade<br/><b>(ViT Quality & Days-to-Spoil)</b>"]:::vision
+    OT["Assortment-OT<br/><b>(Sinkhorn City Launch)</b>"]:::transport
     UD["Uplift-DRL<br/><b>(DragonNet CATE Targeting)</b>"]:::causal
     DRL["Deep-RL-Replenish<br/><b>(PPO Multi-Hub Policy)</b>"]:::policy
     BG["BasketGNN<br/><b>(Co-Purchase Graph RecSys)</b>"]:::recsys
@@ -77,10 +80,13 @@ flowchart TD
 
     CLIP -- "Instant Zero-Shot Taxonomy & Cold-Start" --> BG
     CLIP -- "Visual SKU Embeddings" --> SV
+    CLIP -- "Catalog Embeddings<br/>(Ground Cost)" --> OT
     SV -- "Real-Time OOS Mask<br/>(Zero-Ghost SKU Filter)" --> BG
     FG -- "FEFO Priority Signal<br/>(SELL_FIRST Boost)" --> BG
     FG -- "Decay Curves & Days<br/>(Markdown Ladder Rules)" --> PMO
     FG -- "Days-to-Expire Signal<br/>(FEFO Downweight)" --> DRL
+    FG -- "Perishable Cutoff & Ageing Penalty" --> OT
+    OT -- "Day-1 Case-Pack Reorder Seed" --> DRL
     UD -- "Persuadable User IDs<br/>(Targeted Promo Boost)" --> BG
     BG -- "Next-Week Demand Lift" --> DRL
     DRL -- "Learned Reorder Quantities<br/>(Draft PO)" --> IO
@@ -91,6 +97,7 @@ flowchart TD
     A2A -- "Agreed Price, MOQ & Delivery SLA" --> OPS
 ```
 
+* **Launch-City Assortment, Not a Clone:** [`Assortment-OT`](https://github.com/findsamirks-commits/Assortment-OT) moves a candidate catalog onto the new city's segment mix with unbalanced Sinkhorn. CLIP embeddings set the ground cost, Fresh-Grade days-to-expire raise the perishable penalty, and the surviving shelf is the Day-1 reorder seed for [`Deep-RL-Replenish`](https://github.com/findsamirks-commits/Deep-RL-Replenish). Source-city velocity stays the copy-top baseline, so a dairy-heavy city cannot force its ranking onto a produce-heavy launch.
 * **Zero-Shot SKU Onboarding & Cold-Start Induction:** [`CLIP-Catalog`](https://github.com/findsamirks-commits/CLIP-Catalog) eliminates the 3–5 day manual labeling latency for new vendor items, synthesizing zero-shot taxonomy classifications with OpenCLIP (ViT-B/32) and filtering ambiguous items through a commercial `OnboardingBridge` (70% auto-tag / 40% human-review threshold), immediately cold-starting new SKU representations into [`BasketGNN`](https://github.com/findsamirks-commits/BasketGNN) and [`Shelf-Vision`](https://github.com/findsamirks-commits/Shelf-Vision) without retraining latency.
 * **Zero Ghost-Inventory Recommendations:** [`Shelf-Vision`](https://github.com/findsamirks-commits/Shelf-Vision) identifies empty out-of-stock shelf facings and broadcasts an `OOS mask` to [`BasketGNN`](https://github.com/findsamirks-commits/BasketGNN), ensuring the recsys never recommends unavailable products to shoppers.
 * **FEFO Clearance Acceleration:** [`Fresh-Grade`](https://github.com/findsamirks-commits/Fresh-Grade) detects produce ripeness and shelf-life, feeding `SELL_FIRST` priority weights into [`BasketGNN`](https://github.com/findsamirks-commits/BasketGNN) to stimulate sales velocity while simultaneously triggering dynamic yield markdowns in [`Perishable-Markdown-Optimizer`](https://github.com/findsamirks-commits/Perishable-Markdown-Optimizer).
@@ -114,8 +121,9 @@ flowchart TD
 [![NLP Fine-Tuning](https://img.shields.io/badge/NLP_Fine--Tune-DistilBERT-FFCD00?style=flat&logo=huggingface&logoColor=black)](https://github.com/findsamirks-commits/retail-catalog-classifier)
 [![Causal CATE](https://img.shields.io/badge/Causal_CATE-DragonNet-9146FF?style=flat&logo=pytorch&logoColor=white)](https://github.com/findsamirks-commits/Uplift-DRL)
 [![Deep RL](https://img.shields.io/badge/Deep_RL-PPO%2FDQN-F7931E?style=flat&logo=openai&logoColor=white)](https://github.com/findsamirks-commits/Deep-RL-Replenish)
+[![Optimal Transport](https://img.shields.io/badge/Optimal_Transport-Sinkhorn-0F766E?style=flat&logo=python&logoColor=white)](https://github.com/findsamirks-commits/Assortment-OT)
 
-> **Eleven distinct neural architectures shipped to production-grade retail use cases** — from dense anchor-free object detection on dark-store shelves (`YOLOv8`), multi-task Vision Transformer heads for perishable grading (`ViT-B/16`), contrastive vision-language representation learning with zero-shot taxonomy synthesis (`OpenCLIP ViT-B/32`), through graph-propagation collaborative filtering on co-purchase bipartite adjacencies (`LightGCN`), deep causal targeted regularization for promo allocation (`DragonNet`), to learned-policy reinforcement learning for multi-hub inventory replenishment (`PPO`). Each paradigm is matched to the retail problem whose inductive bias it fits best.
+> **Twelve production paradigms, eleven of them neural.** The neural set runs from anchor-free shelf detection (`YOLOv8`) and multi-task perishable grading (`ViT-B/16`) through contrastive catalog alignment (`OpenCLIP`), co-purchase graph filtering (`LightGCN`), promo uplift (`DragonNet`), and multi-hub replenishment (`PPO`). The twelfth is entropic optimal transport (`Sinkhorn`): a launch-city assortment moved onto a new customer mix instead of copied from the old city's bestsellers.
 
 ---
 
@@ -140,28 +148,27 @@ flowchart TD
 | **[Agentic REST API Gateway](https://github.com/findsamirks-commits/Agentic-REST-API-Gateway)** | FastAPI, Streamlit, LangChain, Groq (`openai/gpt-oss-120b`) | Enterprise AI API gateway wrapping an autonomous Voice of Customer (VoC) defect triage agent; classifies delivery grievances (Temperature, Packaging, Spoilage), assigns severity 1-5, and routes tickets to Dark Store Ops or Supply Chain. Features an interactive Streamlit console. |
 | **[Deep-RL-Replenish: Learned Multi-Hub Replenishment Policy](https://github.com/findsamirks-commits/Deep-RL-Replenish)** | PyTorch, Gymnasium, Stable-Baselines3 (PPO/DQN), Streamlit | Custom Gymnasium environment modeling multi-SKU × multi-hub inventory with stochastic demand, lead times, and four competing cost pressures (holding, stockout, ordering, spoilage); PPO agent learns **context-adaptive (s, S)** reorder behavior that targets 10–30% lower total cost than textbook base-stock at equivalent or higher service level. Consumes Fresh-Grade shelf-life signals via FEFO bridge; emits validated reorder quantities to [`Agentic-Inventory-Optimizer`](https://github.com/findsamirks-commits/Agentic-Inventory-Optimizer) for PO dispatch. Direct **learned-policy vs. LLM-agent** comparison to its sibling rule-based system. *(Live Interactive App on [Streamlit](https://deep-rl-replenish.streamlit.app))* |
 | **[CLIP-Catalog: Vision-Language Zero-Shot Onboarding](https://github.com/findsamirks-commits/CLIP-Catalog)** | OpenCLIP (ViT-B/32), PyTorch, FAISS (`IndexFlatIP`), Streamlit | Contrastive vision-language dual encoder fine-tuned with symmetric InfoNCE loss on retail catalog imagery; zero-shot taxonomy categorization and sub-millisecond semantic text/image retrieval with an autonomous commercial OnboardingBridge that auto-publishes high-confidence SKUs and routes ambiguous items to a 3-second verification queue. *(Live Interactive App on [Streamlit](https://clip-catalog.streamlit.app))* |
+| **[Assortment-OT: City-to-City Assortment Transfer](https://github.com/findsamirks-commits/Assortment-OT)** | NumPy, Unbalanced Sinkhorn, CLIP Ground Cost, Streamlit | Cold-start dark-store launch. Uniform SKU supply is transported onto the destination segment mix, then cut by facings and cold-chain capacity. On the synthetic dairy-to-produce shift (seed 7, 12-SKU shelf) the plan covers **37%** of destination demand with **8 produce and 4 grocery lines**, while copy-top covers **26%** on **8 dairy and 4 grocery lines**. Emits a case-pack reorder seed for [`Deep-RL-Replenish`](https://github.com/findsamirks-commits/Deep-RL-Replenish). *(Live Interactive App on [Streamlit](https://asortment-ot-6eaoapyc3aiucyvjrzadrj.streamlit.app/))* |
 
 ---
 
 ### 📦 Extended Portfolio: Specialized Retail AI Microservices
 
 <details>
-<summary><strong>🔍 Deep Learning, Recommenders & Predictive Forecasting (Click to Expand)</strong></summary>
-<br>
+<summary><b>Deep Learning, Recommenders & Predictive Forecasting</b></summary>
 
-* **[Two-Tower Neural Recommendation Engine](https://github.com/findsamirks-commits/retail-twotower-recsys):** Custom dual-encoder neural network in PyTorch with in-batch negative sampling and sub-millisecond FAISS vector indexing for high-throughput candidate retrieval. *(Live Interactive App on Streamlit)*
-* **[Demand Sensing & Probabilistic Forecasting (TFT)](https://github.com/findsamirks-commits/retail-demand-tft):** Temporal Fusion Transformer architecture using PyTorch Forecasting with Quantile Loss ($P_{10}/P_{50}/P_{90}$) and dynamic safety-stock optimization dashboards. *(Live Interactive App on Streamlit)*
-* **[Retail Document Intelligence (RAG)](https://github.com/findsamirks-commits/Retail-Document-Intelligence-RAG):** Strict enterprise Retrieval-Augmented Generation system using LangChain, ChromaDB, and Gemini 2.5 Flash for grounded citation of standard operating procedures (SOPs) and retail policy documentation. *(Live Interactive App on Streamlit)*
-* **[Autonomous Multi-Agent Procurement Squad](https://github.com/findsamirks-commits/Multi-Agent-Supply-Chain-Orchestration):** Decentralized LangGraph architecture combining real-time web scraping, inventory thresholds, and data-backed vendor negotiation drafting. *(Live Interactive App on Streamlit)*
+* **[Two-Tower Neural Recommendation Engine](https://github.com/findsamirks-commits/retail-twotower-recsys):** Custom dual-encoder neural network in PyTorch with in-batch negative sampling and sub-millisecond FAISS vector indexing for high-throughput candidate retrieval. *(Live Interactive App on [Streamlit](https://retail-twotower-recsys-m5umimd3ge9avnvkqojwzv.streamlit.app/))*
+* **[Demand Sensing & Probabilistic Forecasting (TFT)](https://github.com/findsamirks-commits/retail-demand-tft):** Temporal Fusion Transformer architecture using PyTorch Forecasting with Quantile Loss ($P_{10}/P_{50}/P_{90}$) and dynamic safety-stock optimization dashboards. *(Streamlit UI in repo)*
+* **[Retail Document Intelligence (RAG)](https://github.com/findsamirks-commits/Retail-Document-Intelligence-RAG):** Strict enterprise Retrieval-Augmented Generation system using LangChain, ChromaDB, and Gemini 2.5 Flash for grounded citation of standard operating procedures (SOPs) and retail policy documentation. *(Streamlit UI in repo)*
+* **[Autonomous Multi-Agent Procurement Squad](https://github.com/findsamirks-commits/Multi-Agent-Supply-Chain-Orchestration):** Decentralized LangGraph architecture combining real-time web scraping, inventory thresholds, and data-backed vendor negotiation drafting. *(Streamlit UI in repo)*
 
 </details>
 
 <details>
-<summary><strong>⚙️ Commercial APIs, Classical ML Benchmarks & Utilities (Click to Expand)</strong></summary>
-<br>
+<summary><b>Commercial APIs, Classical ML Benchmarks & Utilities</b></summary>
 
-* **[Competitor Pricing Intelligence Agent](https://github.com/findsamirks-commits/competitor-pricing-agent):** Web scraping and SKU matching agent for tracking rival retailer pricing and identifying margin-expansion opportunities. *(Live Interactive App on Streamlit)*
-* **[Automated Catalog Classifier](https://github.com/findsamirks-commits/retail-catalog-classifier):** DistilBERT NLP model fine-tuned for high-accuracy vendor item taxonomy classification. Model weights on [Hugging Face](https://huggingface.co/findsamirks/retail-catalog-classifier) *(Live Interactive App on Streamlit)*.
+* **[Competitor Pricing Intelligence Agent](https://github.com/findsamirks-commits/competitor-pricing-agent):** Web scraping and SKU matching agent for tracking rival retailer pricing and identifying margin-expansion opportunities.
+* **[Automated Catalog Classifier](https://github.com/findsamirks-commits/retail-catalog-classifier):** DistilBERT NLP model fine-tuned for high-accuracy vendor item taxonomy classification. Model weights on [Hugging Face](https://huggingface.co/findsamirks/retail-catalog-classifier) *(Streamlit UI in repo)*.
 * **[Yield Optimization Engine](https://github.com/findsamirks-commits/retail-yield-optimization):** Mathematical API evaluating elasticity and shelf-life dynamics to minimize spoilage and maximize realization in perishable grocery categories.
 * **[Retail ML vs. DL Architectures Benchmark](https://github.com/findsamirks-commits/Retail-ML-vs-DL-Architectures):** Head-to-head empirical study contrasting tabular gradient boosting (XGBoost) against deep tensor representations.
 * **[Customer Segmentation API](https://github.com/findsamirks-commits/retail-customer-segmentation-api):** Unsupervised RFM (Recency, Frequency, Monetary) clustering microservice generating actionable customer cohorts.
@@ -175,6 +182,7 @@ flowchart TD
 
 * **Agentic AI & Swarm Orchestration:** Model Context Protocol (FastMCP Servers over stdio JSON-RPC 2.0), LangGraph (Cyclic StateGraphs, Dynamic Routing, Conditional Edges), LangChain, Multi-Agent Swarms, Tool Calling & Structured Outputs (Pydantic v2), Groq (`openai/gpt-oss-120b`), Google Gemini
 * **Reinforcement Learning & Decision Policies:** Deep Reinforcement Learning (PPO, DQN), Gymnasium Custom Multi-Hub Environments, Markov Decision Processes (MDP), Generalized Advantage Estimation (GAE), Stochastic Demand & Lead-Time Simulation, Adaptive (s, S) Reorder Policies, Holding vs. Stockout Pareto Frontier Optimization
+* **Optimal Transport & Assortment Geometry:** Unbalanced entropic OT (log-domain Sinkhorn), KL marginal penalties, composite ground cost (CLIP embedding distance, price gap, perishable penalty, margin reward), facing and cold-chain knapsack, category-mix L1 against held-out destination demand
 * **Causal Machine Learning & Uplift Modeling:** Conditional Average Treatment Effect (CATE / ITE), DragonNet (Targeted Regularization & TMLE Clever Covariates), TARNet, Meta-Learners (S-Learner, T-Learner), Qini Curve & Qini Coefficient, AUUC, Uplift Decile Diagnostics, Off-Policy Policy Value (IPW / Horvitz-Thompson), Promo Budget P&L Guardrails
 * **Vision-Language & Contrastive Learning:** OpenCLIP (ViT-B/32, ViT-B/16, ViT-L/14), Symmetric InfoNCE Loss, Contrastive Cross-Modal Alignment, Zero-Shot Taxonomy Synthesis, Prompt Ensembling, FAISS Sub-Millisecond Vector Retrieval (`IndexFlatIP`), Autonomous Catalog Onboarding Bridge (Auto-Tag, Human-Review Queue, Margin Ambiguity Gating)
 * **Deep Learning, Computer Vision & RecSys:** Vision Transformers (ViT-B/16 Multi-Task Heads & Attention Rollout Heatmaps), PyTorch, Ultralytics YOLOv8 (Anchor-Free Object Detection), Graph Neural Networks (LightGCN on Co-Purchase Bipartite Graphs with Sparse Tensors), Causal Self-Attentive Recommenders (SASRec), Two-Tower Dual Encoders, Multimodal Late Fusion (ResNet-18 + `nn.EmbeddingBag`), Bipartite Hungarian Spatial Matching (`scipy.optimize.linear_sum_assignment`), Hugging Face Hub & `timm`
